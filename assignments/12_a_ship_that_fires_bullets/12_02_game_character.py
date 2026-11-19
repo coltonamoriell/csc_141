@@ -9,7 +9,7 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode((1200, 800))
         pygame.display.set_caption("Alien Invasion")
         self.ship = Ship(self)
-
+        self.bg_color = (90, 90, 230)
 
     def run_game(self):
         """Start the main loop for the game."""
@@ -20,7 +20,7 @@ class AlienInvasion:
                     sys.exit()
 
             # Make the most redrawn screen visible.
-            
+            self.screen.fill(self.bg_color)
             self.ship.blitme()
             pygame.display.flip()
 

@@ -14,13 +14,30 @@ class AlienInvasion:
     def run_game(self):
         """Start the main loop for the game."""
         while True:
+            self.ship.update()
             # Watch for keyboard and mouse events.
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     sys.exit()
-
+                elif event.type == pygame.KEYDOWN:
+                    self._check_keydown_events(event)
+                    if event.key == pygame.K_RIGHT:
+                        self.ship.moving_right = True
+                elif event.type == pygame.KEYUP:
+                    if event.key == pygame.K_RIGHT:
+                        self.ship.moving_right = False
+                        # Move the ship to the right.
+                        self.ship.rect.x += 20
+                   
+                    if event.key == pygame.K_LEFT:
+                        self.ship.moving_left = True     
+                elif event.type == pygame.KEYUP:
+                    if event.key == pygame.K_LEFT:
+                        self.ship.moving_left = False  
+                    sys.exit()         
+              
             # Make the most redrawn screen visible.
-            
+            self.screen.fill((230, 230, 230))
             self.ship.blitme()
             pygame.display.flip()
 
