@@ -1,4 +1,5 @@
 import pygame
+
 class Ship:
     """A class to manage the ship."""
     def __init__(self, ai_game):
@@ -15,7 +16,7 @@ class Ship:
         self.rect.midbottom = self.screen_rect.midbottom
         # Movement flag; start with a ship that's not moving.
         self.moving_right = False
-
+        self.moving_left = False
         # Store a float for the ship's exact horizontal position.
         self.x = float(self.rect.x)
 
