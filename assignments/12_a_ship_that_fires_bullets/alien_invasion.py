@@ -17,7 +17,7 @@ class AlienInvasion:
         # Game settings
 
         # Load and play background music
-        pygame.mixer.music.load('assignments/12_a_ship_that_fires_bullets/images/song.mp3') 
+        pygame.mixer.music.load('12_a_ship_that_fires_bullets/images/song.mp3') 
         pygame.mixer.music.set_volume(0.8)  # Set volume (0.0 to 1.0)
         pygame.mixer.music.play(-1)  # Loop indefinitely
         self.screen = pygame.display.set_mode((1200, 800))
